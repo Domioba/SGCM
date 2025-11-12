@@ -1,0 +1,479 @@
+﻿/* ========================================
+   VARIABLES DE TEMA CLARO (POR DEFECTO - VIBRANTE)
+   ======================================== */
+:root {
+    --primary-color: #00D9FF; /* Cian brillante */
+    --secondary-color: #FF006E; /* Magenta vibrante */
+    --success-color: #06FFA5; /* Verde neón */
+    --danger-color: #FF4365; /* Rojo coral */
+    --info-color: #4D96FF; /* Azul cielo */
+    --light-color: #F8F9FA; /* Fondo muy claro */
+    --dark-color: #212529; /* Texto oscuro */
+    --white-color: #FFFFFF; /* Blanco puro */
+    --muted-gray: #6C757D; /* Gris apagado */
+    --light-gray: #E9ECEF; /* Gris muy claro */
+    /* Gradientes - Claro */
+    --gradient-header: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    --gradient-primary-button: linear-gradient(135deg, var(--primary-color) 0%, var(--info-color) 100%);
+    --gradient-panel: linear-gradient(145deg, var(--white-color) 0%, var(--light-color) 100%);
+    --gradient-table-header: linear-gradient(to bottom, var(--primary-color), var(--info-color));
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   VARIABLES DE TEMA OSCURO (SOBREESCRITAS)
+   ======================================== */
+[data-theme="dark"] {
+    --primary-color: #5E72E4; /* Azul/violeta suave */
+    --secondary-color: #825EE4; /* Lila */
+    --success-color: #2DCE89; /* Verde suave */
+    --danger-color: #F5365C; /* Rojo suave */
+    --info-color: #11CDEF; /* Cian suave */
+    --light-color: #32325D; /* Fondo oscuro */
+    --dark-color: #F2F1F0; /* Texto claro */
+    --white-color: #1A1A1A; /* Fondo principal oscuro */
+    --muted-gray: #8898AA; /* Gris medio */
+    --light-gray: #525F7F; /* Gris oscuro */
+    /* Gradientes - Oscuro */
+    --gradient-header: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    --gradient-primary-button: linear-gradient(135deg, var(--secondary-color) 0%, var(--muted-gray) 100%);
+    --gradient-panel: linear-gradient(145deg, var(--white-color) 0%, var(--light-color) 100%);
+    --gradient-table-header: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================
+   ESTILOS GENERALES Y TIPOGRAFÍA
+   ======================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-color); /* Fondo que cambia */
+    color: var(--dark-color); /* Texto que cambia */
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.page {
+    width: 100%;
+    margin: 0;
+    background-color: var(--white-color); /* Fondo que cambia */
+    transition: all 0.4s ease;
+}
+
+/* ========================================
+   HEADER Y FOOTER
+   ======================================== */
+header {
+    background: var(--gradient-header);
+    color: var(--white-color);
+    padding: 2rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--secondary-color);
+    position: relative;
+}
+
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 1px;
+    }
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--light-gray);
+    color: var(--muted-gray);
+}
+
+/* ========================================
+   ESTILOS DEL INTERRUPTOR DE TEMA
+   ======================================== */
+/* ========================================
+   ESTILOS DEL INTERRUPTOR DE TEMA CON ICONOS
+   ======================================== */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 70px; /* Un poco más ancho para los iconos */
+    height: 38px;
+}
+
+    .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 30px;
+        width: 30px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        z-index: 2; /* Para que la bolita quede encima de los iconos */
+    }
+
+input:checked + .slider {
+    background-color: var(--secondary-color);
+}
+
+    input:checked + .slider:before {
+        transform: translateX(32px);
+    }
+
+.slider.round {
+    border-radius: 38px;
+}
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
+/* Estilos para los Iconos SVG */
+.sun-icon, .moon-icon {
+    width: 20px;
+    height: 20px;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+/* Por defecto (modo claro), el sol es visible y la luna está oculta */
+.sun-icon {
+    color: #FFD700; /* Color dorado para el sol */
+    opacity: 1;
+}
+
+.moon-icon {
+    color: #F0E68C; /* Color amarillo pálido para la luna */
+    opacity: 0;
+    transform: rotate(-20deg); /* Pequeña rotación para que no quede plano */
+}
+
+/* En modo oscuro (checkbox marcado), la luna es visible y el sol está oculto */
+input:checked + .slider .sun-icon {
+    opacity: 0;
+}
+
+input:checked + .slider .moon-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+/* ========================================
+   RESTO DE ESTILOS (USA LAS VARIABLES Y CAMBIARÁN AUTOMÁTICAMENTE)
+   ======================================== */
+.main-nav {
+    background-color: var(--white-color);
+    border-bottom: 1px solid var(--light-gray);
+}
+
+    .main-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .main-nav li a {
+        display: block;
+        color: var(--dark-color);
+        font-weight: 600;
+        padding: 18px 28px;
+        text-decoration: none;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+        .main-nav li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary-button);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .main-nav li a:hover {
+            color: var(--primary-color);
+        }
+
+            .main-nav li a:hover::after {
+                width: 80%;
+                left: 10%;
+            }
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-color); /* <-- ¡LISTO! */
+    }
+
+.form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--white-color);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.2);
+        outline: none;
+        transform: translateY(-2px);
+    }
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    color: var(--white-color);
+}
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn:active {
+        transform: scale(0.96);
+    }
+
+.btn-primary {
+    background: var(--gradient-primary-button);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+
+.btn-info {
+    background-color: var(--info-color);
+}
+
+.btn-secondary {
+    background-color: var(--muted-gray);
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.login-container, .form-panel, .info-panel {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 35px;
+    background: var(--gradient-panel);
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--light-gray);
+    transition: all 0.3s ease;
+}
+
+    .login-container:hover, .form-panel:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .login-container h2, .form-panel h3 {
+        text-align: center;
+        color: var(--dark-color);
+        margin-bottom: 25px;
+        font-weight: 500;
+    }
+
+.info-panel {
+    background: var(--gradient-panel);
+    margin-bottom: 20px;
+}
+
+    .info-panel p {
+        margin: 8px 0;
+        font-size: 1.1rem;
+    }
+
+.grid-view {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+    .grid-view th {
+        background: var(--gradient-table-header);
+        color: var(--white-color);
+        padding: 18px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .grid-view td {
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--light-gray);
+        vertical-align: middle;
+    }
+
+    .grid-view tbody tr {
+        transition: all 0.2s ease;
+        background-color: var(--white-color);
+    }
+
+        .grid-view tbody tr:hover {
+            background-color: var(--light-color);
+            transform: scale(1.005);
+            box-shadow: var(--shadow-soft);
+        }
+
+.calendar-control {
+    width: 100%;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    background: var(--gradient-panel);
+    box-shadow: var(--shadow-soft);
+}
+
+    .calendar-control .title {
+        background: var(--gradient-primary-button);
+        color: var(--white-color);
+        font-weight: bold;
+    }
+
+    .calendar-control .selected {
+        background: var(--gradient-primary-button);
+        color: var(--white-color);
+    }
+
+.error-message {
+    color: var(--danger-color);
+    font-weight: bold;
+    margin-top: 1rem;
+    display: block;
+    text-align: center;
+}
+
+.field-validation-error {
+    color: var(--danger-color);
+    font-size: 0.9em;
+    display: block;
+    margin-top: 5px;
+}
+
+.historial-texto {
+    display: block;
+    background: var(--gradient-panel);
+    border: 1px solid var(--light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    min-height: 60px;
+    line-height: 1.7;
+}
+
+.actions-bar {
+    margin: 25px 0;
+    text-align: right;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+    .register-link a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+/* ========================================
+   AJUSTE ESPECÍFICO PARA TEXTO EN LOGIN/REGISTRO
+   ======================================== */
+
+/* Hace que el título de "Iniciar Sesión" o "Registrarse" se adapte al tema */
+.login-container h2, .form-panel h3 {
+    color: var(--text-color) !important;
+}
+
+/* Hace que las etiquetas (Email, Contraseña, etc.) se adapten al tema */
+.login-container .form-group label,
+.form-panel .form-group label {
+    color: var(--text-color) !important;
+}
+
+/* Asegura que el texto de los mensajes de error también sea visible */
+.login-container .error-message,
+.form-panel .error-message {
+    color: var(--danger-color) !important; /* El error siempre debe ser rojo */
+}

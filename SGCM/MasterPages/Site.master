@@ -1,0 +1,104 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="SGCM.MasterPages.Site" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server" /></title>
+    
+    <!-- Vinculamos nuestra hoja de estilos -->
+    <link href="<%= ResolveUrl("~/CSS/Estilos.css") %>" rel="stylesheet" type="text/css" />
+    
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="page">
+            <header>
+                <div class="title">
+                    <h1>SGCM - Sistema de Gestión de Citas Médicas</h1>
+                    
+                    <!-- === NUEVO INTERRUPTOR CON ICONOS === -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="checkbox">
+                            <input type="checkbox" id="checkbox" />
+                            <div class="slider round">
+                                <!-- Icono SVG para el Modo Claro (Sol) -->
+                                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                                <!-- Icono SVG para el Modo Oscuro (Luna) -->
+                                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <!-- Enlaces para PACIENTE (RolID=1) -->
+                        <li id="menuMisCitas" runat="server" visible="false"><asp:HyperLink ID="hlMisCitas" runat="server" NavigateUrl="~/Paciente/MisCitas.aspx">Mis Citas</asp:HyperLink></li>
+                        <li id="menuReservarCita" runat="server" visible="false"><asp:HyperLink ID="hlReservarCita" runat="server" NavigateUrl="~/Paciente/ReservarCita.aspx">Reservar Nueva Cita</asp:HyperLink></li>
+
+                        <!-- Enlaces para MÉDICO (RolID=2) -->
+                        <li id="menuAgendaMedica" runat="server" visible="false"><asp:HyperLink ID="hlAgendaMedica" runat="server" NavigateUrl="~/Medico/AgendaMedica.aspx">Mi Agenda</asp:HyperLink></li>
+
+                        <!-- Enlaces para ADMINISTRATIVO (RolID=3) -->
+                        <li id="menuConfirmarCitas" runat="server" visible="false"><asp:HyperLink ID="hlConfirmarCitas" runat="server" NavigateUrl="~/Administrativo/ConfirmarCitas.aspx">Confirmar Citas</asp:HyperLink></li>
+                        <li id="menuGestionarHorarios" runat="server" visible="false"><asp:HyperLink ID="hlGestionarHorarios" runat="server" NavigateUrl="~/Administrativo/GestionarHorarios.aspx">Gestionar Horarios</asp:HyperLink></li>
+
+                        <!-- Enlaces para USUARIOS NO LOGUEADOS -->
+                        <li id="menuLogin" runat="server" visible="false"><asp:HyperLink ID="hlLogin" runat="server" NavigateUrl="~/Comun/Login.aspx">Iniciar Sesión</asp:HyperLink></li>
+                        <li id="menuRegistro" runat="server" visible="false"><asp:HyperLink ID="hlRegistro" runat="server" NavigateUrl="~/Comun/Registro.aspx">Registrarse</asp:HyperLink></li>
+
+                        <!-- Enlace para CERRAR SESIÓN -->
+                        <li id="menuLogout" runat="server" visible="false"><asp:HyperLink ID="hlLogout" runat="server" NavigateUrl="~/cerrar.aspx">Cerrar Sesión</asp:HyperLink></li>
+                    </ul>
+                </nav>
+            </header>
+            <section class="main-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </section>
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - SGCM. Todos los derechos reservados.</p>
+            </footer>
+        </div>
+
+        <!-- Script para el cambio de tema (ya no necesita controlar la etiqueta) -->
+        <script>
+            const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+            const currentTheme = localStorage.getItem('theme');
+
+            function switchTheme(e) {
+                if (e.target.checked) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+
+            if (currentTheme) {
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                if (currentTheme === 'dark') {
+                    toggleSwitch.checked = true;
+                }
+            }
+
+            toggleSwitch.addEventListener('change', switchTheme, false);
+        </script>
+    </form>
+</body>
+</html>
